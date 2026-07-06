@@ -53,7 +53,7 @@ export const BookingForm = ({ locale = 'en', labels = defaultLabels }: { locale?
 
   useEffect(() => {
     const fetchClasses = async () => {
-      const res = await fetch(`/api/online-classes?locale=${locale}`)
+      const res = await fetch(`/api/online-classes?locale=${locale}&limit=0`)
       const data = await res.json()
       // Filter out past classes (keep only today or future)
       const today = startOfDay(new Date())

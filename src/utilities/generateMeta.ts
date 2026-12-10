@@ -19,10 +19,19 @@ const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   return url
 }
 
+const DEFAULT_DESCRIPTION = {
+  en: 'Asuka Method - Online dance lessons.',
+  ja: 'Asuka Method - オンラインダンスレッスン',
+}
+
 export const generateMeta = async (args: {
   doc: Partial<Page> | Partial<Post> | null
+  lang?: 'en' | 'ja'
+  /** Path without locale prefix, e.g. '/' or '/online-class' */
+  path?: string
 }): Promise<Metadata> => {
-  const { doc } = args
+  const { doc, lang = 'en', path } = args
+  const description = doc?.meta?.description || DEFAULT_DESCRIPTION[lang]
 
   const ogImage = getImageURL(doc?.meta?.image)
 
@@ -30,10 +39,20 @@ export const generateMeta = async (args: {
     ? doc?.meta?.title + ' | Asuka Method'
     : 'Asuka Method'
 
+  const jaPath = path ? `/ja${path === '/' ? '' : path}` : undefined
+  const alternates: Metadata['alternates'] =
+    path && jaPath
+      ? {
+          canonical: lang === 'ja' ? jaPath : path,
+          languages: { en: path, ja: jaPath, 'x-default': path },
+        }
+      : undefined
+
   return {
-    description: doc?.meta?.description,
+    alternates,
+    description,
     openGraph: mergeOpenGraph({
-      description: doc?.meta?.description || '',
+      description,
       images: ogImage
         ? [
             {

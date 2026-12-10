@@ -27,7 +27,7 @@ export async function Footer() {
               className="h-20 w-auto"
             />
           ) : (
-            <span className="text-xl font-bold">MySite</span>
+            <span className="text-xl font-bold">Asuka Method</span>
           )}
         </Link>
 

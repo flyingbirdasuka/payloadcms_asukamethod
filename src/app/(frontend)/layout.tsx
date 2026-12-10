@@ -5,6 +5,7 @@ import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import React from 'react'
 import Script from 'next/script'
+import { headers } from 'next/headers'
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
@@ -16,8 +17,10 @@ import './globals.css'
 import { getServerSideURL } from '@/utilities/getURL'
 
 export default async function RootLayout({ children }: { children?: React.ReactNode }) {
+  const locale = (await headers()).get('x-locale') === 'ja' ? 'ja' : 'en'
+
   return (
-    <html className={cn(GeistSans.variable, GeistMono.variable)} lang="en" suppressHydrationWarning>
+    <html className={cn(GeistSans.variable, GeistMono.variable)} lang={locale} suppressHydrationWarning>
       <head>
         <InitTheme />
         <link href="/favicon.ico" rel="icon" sizes="32x32" />

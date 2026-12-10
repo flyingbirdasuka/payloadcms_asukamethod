@@ -46,7 +46,8 @@ export default async function Page({ params: paramsPromise }: Args) {
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = 'home', lang } = await paramsPromise
   const page = await queryPageBySlug({ slug, locale: lang })
-  return generateMeta({ doc: page })
+  const path = slug === 'home' ? '/' : `/${slug}`
+  return generateMeta({ doc: page, lang: lang === 'ja' ? 'ja' : 'en', path })
 }
 
 const queryPageBySlug = cache(async ({ slug, locale }: { slug: string; locale: string }) => {

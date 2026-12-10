@@ -28,22 +28,24 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
       {/* Hamburger toggle button visible only on small screens */}
       <button
         className={`sm:hidden p-2 rounded-md transition ${
-          open ? 'bg-transparent' : 'hover:bg-gray-200'
+          open ? 'bg-transparent' : 'hover:bg-white/10'
         }`}
         onClick={() => setOpen(!open)}
         aria-label="Toggle navigation menu"
       >
         {open ? (
-          <XIcon className="w-6 h-6 text-asukamethod" />
+          <XIcon className="w-6 h-6 text-asukamethod dark:text-white" />
         ) : (
-          <MenuIcon className="w-6 h-6 text-asukamethod" />
+          <MenuIcon className="w-6 h-6 text-asukamethod dark:text-white" />
         )}
       </button>
 
       {/* Nav items - hidden on mobile unless open */}
       <nav
         className={`gap-3 items-center ${
-          open ? 'flex flex-col space-y-4 mt-4' : 'hidden sm:flex sm:flex-row'
+          open
+            ? 'absolute right-4 top-full -mt-4 z-30 w-56 flex flex-col space-y-4 rounded-md bg-background/90 p-4 shadow-lg backdrop-blur'
+            : 'hidden sm:flex sm:flex-row'
         }`}
       >
         {navItems.map(({ link }, i) => (
@@ -56,13 +58,13 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
               {...link}
               appearance="link"
               localePrefix={localePrefix}
-              className="text-asukamethod hover:text-asukamethod-hover block px-3 py-1 rounded"
+              className="text-asukamethod hover:text-asukamethod-hover dark:text-white dark:hover:text-white/75 block px-3 py-1 rounded"
             />
           </div>
         ))}
         <Link
           href={switcherHref}
-          className="shrink-0 text-asukamethod hover:text-asukamethod-hover px-3 py-1 rounded border border-current text-sm font-medium"
+          className="shrink-0 text-asukamethod hover:text-asukamethod-hover dark:text-white dark:hover:text-white/75 px-4 py-1.5 rounded-full border border-current text-sm font-medium"
           onClick={() => setOpen(false)}
         >
           {switcherLabel}

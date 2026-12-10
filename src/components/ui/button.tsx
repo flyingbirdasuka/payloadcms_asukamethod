@@ -25,7 +25,8 @@ const buttonVariants = cva(
         link: 'text-primary items-start justify-start underline-offset-4 hover:underline',
         outline: 'border border-border bg-background hover:bg-card hover:text-accent-foreground',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        asukamethod: 'bg-asukamethod text-asukamethod-foreground hover:bg-asukamethod-hover',
+        asukamethod:
+          'rounded-full px-6 font-semibold bg-asukamethod text-asukamethod-foreground hover:bg-asukamethod-hover dark:bg-white dark:text-asukamethod dark:hover:bg-white/85',
       },
     },
   },

@@ -5,8 +5,17 @@ import type { Page } from '@/payload-types'
 import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
+import { HighImpactHero } from '@/heros/HighImpact'
 
-export const MediumImpactHero: React.FC<Page['hero']> = ({ links, media, richText }) => {
+export const MediumImpactHero: React.FC<Page['hero']> = (props) => {
+  const { links, media, richText } = props
+
+  // Image only (no heading, no buttons): show it full-bleed under the header
+  const hasLinks = Array.isArray(links) && links.length > 0
+  if (media && typeof media === 'object' && !richText && !hasLinks) {
+    return <HighImpactHero {...props} />
+  }
+
   return (
     <div className="">
       <div className="container mb-8">

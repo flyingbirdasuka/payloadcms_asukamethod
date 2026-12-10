@@ -21,8 +21,10 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
     setHeaderTheme(null)
   }, [pathname])
 
+  // Follow the page's header theme, and fall back to the site theme when a page sets none
+  // (otherwise the 'dark' set by a hero stays after navigating to a light page)
   useEffect(() => {
-    if (headerTheme && headerTheme !== theme) setTheme(headerTheme)
+    setTheme(headerTheme ?? null)
   }, [headerTheme])
 
   return (
@@ -33,7 +35,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
             <img
               src={data.logo.url ?? undefined}
               alt={data.logo.alt || 'Logo'}
-              className="h-16 sm:h-20 w-auto max-w-[160px] object-contain"
+              className="h-16 sm:h-20 w-auto max-w-[160px] object-contain brightness-0 dark:brightness-100"
             />
           ) : (
             <span className="text-xl font-bold">Asuka Method</span>

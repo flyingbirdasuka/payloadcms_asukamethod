@@ -35,8 +35,12 @@ export const generateMeta = async (args: {
 
   const ogImage = getImageURL(doc?.meta?.image)
 
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Asuka Method'
+  const metaTitle = doc?.meta?.title
+  // Don't append the brand if the title already contains it.
+  const title = metaTitle
+    ? /asuka method|アスカ・?メソッド/i.test(metaTitle)
+      ? metaTitle
+      : metaTitle + ' | Asuka Method'
     : 'Asuka Method'
 
   const jaPath = path ? `/ja${path === '/' ? '' : path}` : undefined

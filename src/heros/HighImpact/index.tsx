@@ -40,7 +40,7 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, richText 
           <div className="max-w-5xl">
             {richText && (
               <RichText
-                className="mb-8 prose-headings:font-light prose-headings:text-balance prose-h1:text-4xl sm:prose-h1:text-5xl md:prose-h1:text-7xl [&_h1]:[word-break:auto-phrase] prose-p:max-w-2xl prose-p:text-xl prose-p:font-light"
+                className="mb-8 prose-headings:font-light prose-headings:text-balance prose-h1:text-4xl sm:prose-h1:text-5xl md:prose-h1:text-7xl [&_h1]:[word-break:keep-all] [&_h1]:[overflow-wrap:anywhere] prose-p:max-w-2xl prose-p:text-xl prose-p:font-light"
                 data={richText}
                 enableGutter={false}
               />

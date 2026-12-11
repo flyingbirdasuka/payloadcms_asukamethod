@@ -11,6 +11,12 @@ type Video = {
   tags: { id: string; name: string }[]
 }
 
+// Explicit text colours so the buttons stay readable in both light and dark mode
+const tagButtonClass = (selected: boolean) =>
+  selected
+    ? 'bg-asukamethod-hover text-white'
+    : 'bg-gray-100 text-gray-900 hover:bg-gray-200'
+
 export default function VideoGalleryPage() {
   const params = useParams()
   const lang = (params?.lang as string) || 'en'
@@ -41,16 +47,19 @@ export default function VideoGalleryPage() {
   return (
     <div className="p-6">
       <div className="mb-4 flex flex-wrap gap-2">
-        <button onClick={() => setSelectedTag(null)} className="px-4 py-1 rounded bg-gray-200">
+        <button
+          onClick={() => setSelectedTag(null)}
+          aria-pressed={selectedTag === null}
+          className={`px-4 py-1 rounded ${tagButtonClass(selectedTag === null)}`}
+        >
           All
         </button>
         {allTags.map((tag) => (
           <button
             key={tag.id}
             onClick={() => setSelectedTag(tag.id)}
-            className={`px-4 py-1 rounded ${
-              selectedTag === tag.id ? 'bg-purple-500 text-white' : 'bg-gray-100'
-            }`}
+            aria-pressed={selectedTag === tag.id}
+            className={`px-4 py-1 rounded ${tagButtonClass(selectedTag === tag.id)}`}
           >
             {tag.name}
           </button>

@@ -20,6 +20,9 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
   const isCardRow =
     !!columns && columns.length >= 2 && columns.every((col) => col.size === 'oneThird')
 
+  // Two half columns read as "heading | text": show headings large and light.
+  const isTwoHalves = !!columns && columns.length === 2 && columns.every((col) => col.size === 'half')
+
   const content = (
     <div className={cn('container', isCardRow ? 'py-16' : 'my-16')}>
       <div
@@ -35,12 +38,18 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
                 className={cn(`col-span-4 lg:col-span-${colsSpanClasses[size!]}`, {
                   'md:col-span-2': size !== 'full',
                   'rounded-xl bg-white p-6 shadow-sm dark:bg-white/10': isCardRow,
+                  // Keep the heading in view while the longer text scrolls beside it.
+                  'self-start lg:sticky lg:top-28': isTwoHalves && index === 0,
                 })}
                 key={index}
               >
                 {richText && (
                   <RichText
-                    className={cn('prose-lg', { 'max-w-3xl': size === 'full' })}
+                    className={cn('prose-lg', {
+                      'max-w-3xl': size === 'full',
+                      'prose-headings:font-light prose-h2:text-3xl prose-h3:text-3xl lg:prose-h2:text-4xl lg:prose-h3:text-4xl':
+                        isTwoHalves,
+                    })}
                     data={richText}
                     enableGutter={false}
                   />

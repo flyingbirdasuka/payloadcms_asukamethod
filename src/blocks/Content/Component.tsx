@@ -38,6 +38,8 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
                 className={cn(`col-span-4 lg:col-span-${colsSpanClasses[size!]}`, {
                   'md:col-span-2': size !== 'full',
                   'rounded-xl bg-white p-6 shadow-sm dark:bg-white/10': isCardRow,
+                  // Keep the heading in view while the longer text scrolls beside it.
+                  'self-start lg:sticky lg:top-28': isTwoHalves && index === 0,
                 })}
                 key={index}
               >

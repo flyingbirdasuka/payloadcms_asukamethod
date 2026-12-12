@@ -7,12 +7,12 @@ import { CMSLink } from '@/components/Link'
 
 export const CallToActionBlock: React.FC<CTABlockProps> = ({ links, richText }) => {
   return (
-    <div className="container">
-      <div className="p-4 flex flex-col gap-8 md:flex-row md:justify-center md:items-center">
+    <div data-theme="dark" className="my-16 bg-asukamethod py-12 text-white">
+      <div className="container flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div className="max-w-[48rem] flex items-center">
           {richText && <RichText className="mb-0" data={richText} enableGutter={false} />}
         </div>
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-row flex-wrap gap-4">
           {(links || []).map(({ link }, i) => {
             return <CMSLink key={i} size="lg" {...link} />
           })}

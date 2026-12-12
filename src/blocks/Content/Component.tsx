@@ -20,6 +20,9 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
   const isCardRow =
     !!columns && columns.length >= 2 && columns.every((col) => col.size === 'oneThird')
 
+  // Two half columns read as "heading | text": show headings large and light.
+  const isTwoHalves = !!columns && columns.length === 2 && columns.every((col) => col.size === 'half')
+
   const content = (
     <div className={cn('container', isCardRow ? 'py-16' : 'my-16')}>
       <div
@@ -40,7 +43,11 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
               >
                 {richText && (
                   <RichText
-                    className={cn('prose-lg', { 'max-w-3xl': size === 'full' })}
+                    className={cn('prose-lg', {
+                      'max-w-3xl': size === 'full',
+                      'prose-headings:font-light prose-h2:text-3xl prose-h3:text-3xl lg:prose-h2:text-4xl lg:prose-h3:text-4xl':
+                        isTwoHalves,
+                    })}
                     data={richText}
                     enableGutter={false}
                   />

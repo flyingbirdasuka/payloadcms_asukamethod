@@ -16,9 +16,15 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
     twoThirds: '8',
   }
 
-  return (
-    <div className="container my-16">
-      <div className="grid grid-cols-4 lg:grid-cols-12 gap-y-8 gap-x-16">
+  // A row of 2+ one-third columns is shown as cards on a tinted band.
+  const isCardRow =
+    !!columns && columns.length >= 2 && columns.every((col) => col.size === 'oneThird')
+
+  const content = (
+    <div className={cn('container', isCardRow ? 'py-16' : 'my-16')}>
+      <div
+        className={cn('grid grid-cols-4 lg:grid-cols-12', isCardRow ? 'gap-6' : 'gap-y-8 gap-x-16')}
+      >
         {columns &&
           columns.length > 0 &&
           columns.map((col, index) => {
@@ -28,6 +34,7 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
               <div
                 className={cn(`col-span-4 lg:col-span-${colsSpanClasses[size!]}`, {
                   'md:col-span-2': size !== 'full',
+                  'rounded-xl bg-white p-6 shadow-sm dark:bg-white/10': isCardRow,
                 })}
                 key={index}
               >
@@ -46,4 +53,8 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
       </div>
     </div>
   )
+
+  if (!isCardRow) return content
+
+  return <div className="my-16 bg-asukamethod/5 dark:bg-white/5">{content}</div>
 }

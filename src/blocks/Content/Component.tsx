@@ -6,9 +6,13 @@ import type { ContentBlock as ContentBlockProps } from '@/payload-types'
 
 import { CMSLink } from '../../components/Link'
 
+type LexicalNode = { format?: unknown; children?: { text?: string }[] }
+
+// The first non-empty block of the rich text (stray empty paragraphs are skipped).
 const isCenteredFirst = (richText: unknown): boolean => {
-  const first = (richText as { root?: { children?: { format?: unknown }[] } } | null | undefined)
-    ?.root?.children?.[0]
+  const children = (richText as { root?: { children?: LexicalNode[] } } | null | undefined)?.root
+    ?.children
+  const first = children?.find((node) => node.children?.some((child) => child.text?.trim()))
   return first?.format === 'center'
 }
 

@@ -37,6 +37,7 @@ export default async function Page({ params: paramsPromise }: Args) {
       <PageClient />
       <PayloadRedirects disableNotFound url={url} />
       {draft && <LivePreviewListener />}
+      {!hero?.richText && <h1 className="sr-only">{page.title}</h1>}
       <RenderHero {...hero} />
       <RenderBlocks blocks={layout} />
     </article>

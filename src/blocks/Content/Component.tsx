@@ -6,6 +6,12 @@ import type { ContentBlock as ContentBlockProps } from '@/payload-types'
 
 import { CMSLink } from '../../components/Link'
 
+const isCenteredFirst = (richText: unknown): boolean => {
+  const first = (richText as { root?: { children?: { format?: unknown }[] } } | null | undefined)
+    ?.root?.children?.[0]
+  return first?.format === 'center'
+}
+
 export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
   const { columns } = props
 
@@ -47,6 +53,9 @@ export const ContentBlock: React.FC<ContentBlockProps> = (props) => {
                   <RichText
                     className={cn('prose-lg', {
                       'max-w-3xl': size === 'full',
+                      // A full-width column that starts with centered text is a pull quote.
+                      'mx-auto prose-headings:font-light prose-h2:text-3xl lg:prose-h2:text-4xl':
+                        size === 'full' && isCenteredFirst(richText),
                       'prose-headings:font-light prose-h2:text-3xl prose-h3:text-3xl lg:prose-h2:text-4xl lg:prose-h3:text-4xl':
                         isTwoHalves,
                     })}

@@ -31,29 +31,36 @@ const getPagesSitemap = unstable_cache(
 
     const dateFallback = new Date().toISOString()
 
-    const defaultSitemap = [
-      {
-        loc: `${SITE_URL}/search`,
-        lastmod: dateFallback,
-      },
-      {
-        loc: `${SITE_URL}/posts`,
-        lastmod: dateFallback,
-      },
-    ]
 
-    const sitemap = results.docs
-      ? results.docs
-          .filter((page) => Boolean(page?.slug))
-          .map((page) => {
-            return {
-              loc: page?.slug === 'home' ? `${SITE_URL}/` : `${SITE_URL}/${page?.slug}`,
-              lastmod: page.updatedAt || dateFallback,
-            }
-          })
-      : []
+    // Utility pages that should not be listed in search results.
+    const EXCLUDED_SLUGS = new Set(['cancelled', 'thank-you', 'booking'])
 
-    return [...defaultSitemap, ...sitemap]
+    // Every page (plus the code-only videos page) in both languages, with hreflang links.
+    const paths = [
+      ...(results.docs || [])
+        .filter((page) => Boolean(page?.slug) && !EXCLUDED_SLUGS.has(page.slug as string))
+        .map((page) => ({
+          path: page.slug === 'home' ? '/' : `/${page.slug}`,
+          lastmod: page.updatedAt || dateFallback,
+        })),
+      { path: '/videos', lastmod: dateFallback },
+    ].filter(
+      (entry, index, all) => entry.path !== '/home' && all.findIndex((e) => e.path === entry.path) === index,
+    )
+
+    return paths.flatMap(({ path, lastmod }) => {
+      const en = `${SITE_URL}${path}`
+      const ja = `${SITE_URL}/ja${path === '/' ? '' : path}`
+      const alternateRefs = [
+        { href: en, hreflang: 'en' },
+        { href: ja, hreflang: 'ja' },
+        { href: en, hreflang: 'x-default' },
+      ]
+      return [
+        { loc: en, lastmod, alternateRefs },
+        { loc: ja, lastmod, alternateRefs },
+      ]
+    })
   },
   ['pages-sitemap'],
   {

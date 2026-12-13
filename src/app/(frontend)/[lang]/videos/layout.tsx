@@ -42,6 +42,18 @@ export async function generateMetadata({
   }
 }
 
-export default function VideosLayout({ children }: { children: ReactNode }) {
-  return children
+export default async function VideosLayout({
+  children,
+  params,
+}: {
+  children: ReactNode
+  params: Promise<{ lang: string }>
+}) {
+  const { lang } = await params
+  return (
+    <>
+      <h1 className="sr-only">{lang === 'ja' ? 'ダンス動画' : 'Dance videos'}</h1>
+      {children}
+    </>
+  )
 }
